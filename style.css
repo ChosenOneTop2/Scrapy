@@ -487,9 +487,9 @@ header .signin-btn:hover {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 80px; 
+  gap: 80px;
   width: 100%;
-  flex-wrap: nowrap;
+  flex-wrap: nowrap; 
 }
 
 #site-footer .footer-logo-wrap {
@@ -508,12 +508,12 @@ header .signin-btn:hover {
 #site-footer .footer-columns {
   display: flex;
   justify-content: flex-start;
-  gap: 80px; 
-  flex: 0 0 auto; 
+  gap: 80px;
+  flex: 1;
+}
 
 #site-footer .footer-col {
-  min-width: 200px; 
-  flex: 0 0 auto;
+  min-width: 200px;
 }
 
 #site-footer .footer-col h4 {
@@ -522,35 +522,16 @@ header .signin-btn:hover {
   font-weight: 700;
 }
 
-#site-footer .footer-col p,
-#site-footer .footer-col ul li a {
+#site-footer .footer-col p {
+  margin: 6px 0;
   font-size: 16px;
   color: #ccc;
   line-height: 1.6;
 }
 
-#site-footer .footer-col ul {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-
-#site-footer .footer-col ul li {
-  margin-bottom: 8px;
-}
-
-#site-footer .footer-col ul li a {
-  text-decoration: none;
-  transition: color 0.2s ease-in-out;
-}
-
-#site-footer .footer-col ul li a:hover {
-  color: #fff;
-}
-
 #site-footer .footer-divider {
   width: 100%;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-top: 1px solid rgba(255, 255, 255, 0.15); /* ✅ stronger line */
   margin: 24px 0 16px;
 }
 
@@ -561,51 +542,39 @@ header .signin-btn:hover {
   padding-bottom: 8px;
 }
 
+/* ✅ Mobile adjustments */
 @media (max-width: 768px) {
-  #site-footer .footer-inner,
-  .footer .footer-inner {
+  #site-footer .footer-inner {
     flex-direction: column;
     align-items: center;
-    gap: 16px;
+    gap: 30px;
   }
 
-  #site-footer .footer-logo-wrap,
-  .footer .footer-logo-wrap {
+  #site-footer .footer-logo-wrap {
     justify-content: center;
     width: 100%;
   }
 
-  #site-footer .footer-columns,
-  .footer .footer-columns {
+  #site-footer .footer-columns {
     flex-direction: column;
-    width: 100%;
-    gap: 12px;
     align-items: flex-start;
-  }
-
-  #site-footer .footer-col,
-  .footer .footer-col {
     width: 100%;
-    padding-left: 6px;
-    padding-right: 6px;
+    gap: 24px;
   }
 
-  #site-footer .footer-col h4,
-  .footer .footer-col h4 {
+  #site-footer .footer-col {
+    width: 100%;
+  }
+
+  #site-footer .footer-col h4 {
     font-size: 18px;
-    text-align: left;
   }
 
-  #site-footer .footer-col p,
-  .footer .footer-col p,
-  #site-footer .footer-col ul li a,
-  .footer .footer-col ul li a {
+  #site-footer .footer-col p {
     font-size: 15px;
-    text-align: left;
   }
 
-  #site-footer .footer-bottom,
-  .footer .footer-bottom {
+  #site-footer .footer-bottom {
     font-size: 14px;
   }
 }
