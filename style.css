@@ -562,38 +562,50 @@ header .signin-btn:hover {
 }
 
 @media (max-width: 768px) {
-  #site-footer .footer-inner {
+  #site-footer .footer-inner,
+  .footer .footer-inner {
     flex-direction: column;
     align-items: center;
-    gap: 30px;
+    gap: 16px;
   }
 
-  #site-footer .footer-logo-wrap {
+  #site-footer .footer-logo-wrap,
+  .footer .footer-logo-wrap {
     justify-content: center;
     width: 100%;
   }
 
-  #site-footer .footer-columns {
+  #site-footer .footer-columns,
+  .footer .footer-columns {
     flex-direction: column;
+    width: 100%;
+    gap: 12px;
     align-items: flex-start;
-    width: 100%;
-    gap: 24px;
   }
 
-  #site-footer .footer-col {
+  #site-footer .footer-col,
+  .footer .footer-col {
     width: 100%;
+    padding-left: 6px;
+    padding-right: 6px;
   }
 
-  #site-footer .footer-col h4 {
+  #site-footer .footer-col h4,
+  .footer .footer-col h4 {
     font-size: 18px;
+    text-align: left;
   }
 
   #site-footer .footer-col p,
-  #site-footer .footer-col ul li a {
+  .footer .footer-col p,
+  #site-footer .footer-col ul li a,
+  .footer .footer-col ul li a {
     font-size: 15px;
+    text-align: left;
   }
 
-  #site-footer .footer-bottom {
+  #site-footer .footer-bottom,
+  .footer .footer-bottom {
     font-size: 14px;
   }
 }
