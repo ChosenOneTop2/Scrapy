@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sign Up</title>
+
+    <link rel="stylesheet" href="signup.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h2>Create An Account</h2>
+
+      <form id="signupForm">
+        <input type="text" id="firstName" placeholder="First Name" required />
+
+        <input type="text" id="lastName" placeholder="Last Name" required />
+
+        <input type="email" id="email" placeholder="Email" required />
+
+        <input type="password" id="password" placeholder="Password" required />
+
+        <div class="input-group">
+          <label class="terms-label">Select up to 4 Job Search Terms</label>
+          <div id="searchTermsContainer" class="terms-container"></div>
+        </div>
+
+        <button type="submit" class="signup">Sign Up</button>
+      </form>
+
+      <div class="footer">
+        Already have an account?
+        <a href="signin.html" class="signin-link">sign in</a>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

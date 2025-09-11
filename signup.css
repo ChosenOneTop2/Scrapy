@@ -1,0 +1,216 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+body {
+  font-family: "Inter", sans-serif;
+  background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+  display: flex;
+  justify-content: center; 
+  align-items: center; 
+  min-height: 100vh;
+  margin: 0;
+}
+
+.container {
+  background: rgba(255, 255, 255, 0.98);
+  padding: 40px 45px;
+  border-radius: 14px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
+  width: 420px; 
+  text-align: center;
+  backdrop-filter: blur(10px);
+  animation: fadeIn 0.6s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+h2 {
+  margin-top: 5px;
+  margin-bottom: 30px;
+  font-size: 1.9rem;
+  color: #222;
+  font-weight: 700;
+  text-align: center;
+}
+
+input {
+  width: 100%;
+  padding: 12px;
+  margin: 14px 0; 
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  background: #f8f9fb;
+  font-size: 1rem;
+  color: #333;
+  font-family: "Inter", sans-serif;
+  transition: all 0.3s ease;
+  display: block;
+  box-sizing: border-box;
+}
+
+input::placeholder {
+  font-family: "Inter", sans-serif;
+  font-size: 0.95rem;
+  color: #888;
+}
+
+input:focus {
+  border-color: #007bff;
+  box-shadow: 0 0 8px rgba(0, 123, 255, 0.3);
+  outline: none;
+}
+
+.input-group {
+  margin-top: 35px;
+  margin-bottom: 25px;
+  text-align: center;
+}
+
+.terms-label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 18px;
+  color: #333;
+  font-size: 1rem;
+}
+
+.terms-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  justify-content: center;
+  padding: 0 5px;
+}
+
+.term-label {
+  background: #f1f5f9;
+  width: 170px;
+  height: 45px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 10px;
+  border-radius: 12px;
+  color: #333;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.25s ease;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+  border: 1px solid transparent;
+  user-select: none;
+  white-space: nowrap;
+}
+
+.term-label input {
+  display: none;
+}
+
+.term-label.selected {
+  background-color: #007bff;
+  color: white;
+  box-shadow: 0 4px 12px rgba(0, 123, 255, 0.4);
+  border-color: #0056b3;
+  transform: scale(1.05);
+}
+
+.term-label:hover {
+  background: #e0e7ff;
+  transform: scale(1.05);
+}
+
+button.signup {
+  width: 100%;
+  padding: 14px;
+  background: linear-gradient(135deg, #007bff, #0056b3);
+  border: none;
+  color: white;
+  font-size: 1.05rem;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-top: 30px;
+  margin-bottom: 20px; 
+  box-shadow: 0 6px 18px rgba(0, 123, 255, 0.4);
+  transition: all 0.3s ease;
+  font-family: "Inter", sans-serif;
+}
+
+button.signup:hover {
+  background: linear-gradient(135deg, #0056b3, #0041a8);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(0, 86, 179, 0.5);
+}
+
+.footer {
+  margin-top: 18px;
+  font-size: 14px;
+  color: #555;
+  font-family: "Inter", sans-serif;
+}
+
+.footer a {
+  color: #007bff;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.footer a:hover {
+  text-decoration: underline;
+}
+
+.custom-popup {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  min-width: 350px;
+  max-width: 400px;
+  padding: 16px 20px;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 500;
+  color: white;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+  animation: slideDown 0.5s ease, fadeOut 0.3s ease 3s forwards;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  text-align: center;
+}
+
+.custom-popup.success {
+  background: #28a745;
+}
+
+.custom-popup.error {
+  background: #dc3545;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -20px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+@keyframes fadeOut {
+  to {
+    opacity: 0;
+    transform: translate(-50%, -10px);
+  }
+}
