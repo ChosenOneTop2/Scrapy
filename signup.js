@@ -3,6 +3,7 @@
 
   const MAX_TERMS = 4;
   const MIN_TERMS = 3;
+  let termsOffline = false;
 
   const form = document.getElementById("signupForm");
   const firstNameInput = document.getElementById("firstName");
@@ -138,6 +139,7 @@
         renderTerms(Scrapy.FALLBACK_TERMS, "No categories came back from the service, so common categories are shown instead.");
       }
     } catch (error) {
+      termsOffline = true;
       renderTerms(
         Scrapy.FALLBACK_TERMS,
         "The live service isn’t responding, so common categories are shown instead. You can still create an account in this browser."
@@ -217,6 +219,7 @@
     try {
       const payload = await Scrapy.request("/register", {
         method: "POST",
+        timeout: termsOffline ? 3000 : undefined,
         body: JSON.stringify({
           first_name: firstName,
           last_name: lastName,

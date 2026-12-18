@@ -126,6 +126,7 @@
     try {
       const payload = await Scrapy.request("/login", {
         method: "POST",
+        timeout: demoHint ? 3000 : undefined,
         body: JSON.stringify({ email, password })
       });
       const token = Scrapy.extractToken(payload);
