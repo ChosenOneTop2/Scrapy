@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scrapy — Live job leads and a hiring desk in one place</title>
+  <meta name="description" content="Scrapy pulls open roles from job boards and company posts into one clean lead list. Recruiters find employers who are hiring; companies post roles that land on the same desk.">
+  <meta name="theme-color" content="#F2F5F8">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Scrapy">
+  <meta property="og:title" content="Scrapy — Find the companies that are hiring right now">
+  <meta property="og:description" content="Live job leads from seven boards plus roles posted by companies, sorted into one searchable list.">
+  <meta property="og:url" content="https://scrapyy.netlify.app/">
+  <meta property="og:image" content="https://scrapyy.netlify.app/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/public-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script src="api.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html" aria-label="Scrapy home">
+        <img class="brand-logo" src="assets/logo.png" alt="Scrapy" width="567" height="209">
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+        <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16"/>
+        </svg>
+        <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18"/>
+        </svg>
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <a href="#how-it-works">How it works</a>
+        <a href="#live-leads">Live leads</a>
+        <a href="#for-companies">For companies</a>
+        <a href="#faq">FAQ</a>
+        <div class="nav-actions">
+          <a class="btn btn-ghost" href="signin.html">Sign in</a>
+          <a class="btn btn-primary" href="signup.html">Create account</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <h1 id="hero-title">Find the companies that are hiring right now.</h1>
+          <p class="hero-lead">Scrapy pulls open roles from job boards and company posts into one clean lead list, then sorts out the duplicates so your desk starts with employers worth a call.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary btn-lg" href="signup.html">Create an account</a>
+            <a class="btn btn-secondary btn-lg" href="signup.html?role=company">I&rsquo;m hiring</a>
+          </div>
+          <p class="hero-note">Free to start. Recruiter and company accounts, no card required.</p>
+        </div>
+
+        <figure class="hero-art">
+          <img src="assets/hero-scrape.svg" alt="A small robot pulls job cards from five job-board windows. The cards travel through a sorting funnel and arrive as one ordered list with duplicates removed." width="1200" height="820" fetchpriority="high" decoding="async">
+          <figcaption>Scrapy reads seven job boards, collapses the duplicates and files every distinct role into one lead list.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="boards-band" aria-label="Job boards Scrapy reads">
+      <div class="wrap boards-inner">
+        <p class="boards-label">Scrapy reads these job boards live</p>
+        <ul class="boards-list">
+          <li class="board-item"><span class="board-mark mark-blue" aria-hidden="true">R</span>Remotive</li>
+          <li class="board-item"><span class="board-mark mark-ink" aria-hidden="true">W</span>We Work Remotely</li>
+          <li class="board-item"><span class="board-mark mark-teal" aria-hidden="true">J</span>Jobicy</li>
+          <li class="board-item"><span class="board-mark mark-deep" aria-hidden="true">H</span>Himalayas</li>
+          <li class="board-item"><span class="board-mark mark-soft" aria-hidden="true">R</span>Remote OK</li>
+          <li class="board-item"><span class="board-mark mark-blue" aria-hidden="true">W</span>Working Nomads</li>
+          <li class="board-item"><span class="board-mark mark-ink" aria-hidden="true">A</span>Arbeitnow</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section section-dark live-section" id="live-leads" aria-labelledby="live-title">
+      <div class="wrap live-grid">
+        <div class="live-copy">
+          <h2 id="live-title">See what lands on the desk.</h2>
+          <p>These are live listings pulled from the job boards by the Scrapy API. Create an account to search the full list, filter by category or source and open the original posting.</p>
+          <div class="hero-actions live-actions">
+            <a class="btn btn-light btn-lg" href="signup.html">Open the lead desk</a>
+            <a class="btn btn-outline-light btn-lg" href="signin.html">Sign in</a>
+          </div>
+          <dl class="live-facts">
+            <div>
+              <dt>Live leads</dt>
+              <dd id="landingTotal">&mdash;</dd>
+            </div>
+            <div>
+              <dt>Boards online</dt>
+              <dd id="landingBoards">&mdash;</dd>
+            </div>
+            <div>
+              <dt>Company posts</dt>
+              <dd id="landingCompany">&mdash;</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="live-panel" aria-label="Live job leads preview">
+          <div class="live-panel-head">
+            <div class="live-status">
+              <span class="status-dot" aria-hidden="true"></span>
+              <p id="previewStatus" role="status">Fetching live leads&hellip;</p>
+            </div>
+            <p class="live-updated" id="previewUpdated"></p>
+          </div>
+
+          <ul class="preview-list" id="previewList" aria-busy="true">
+            <li class="preview-skeleton" aria-hidden="true">
+              <span class="skeleton-tile"></span>
+              <span class="skeleton-lines"><span class="skeleton-bar is-title"></span><span class="skeleton-bar is-short"></span></span>
+            </li>
+            <li class="preview-skeleton" aria-hidden="true">
+              <span class="skeleton-tile"></span>
+              <span class="skeleton-lines"><span class="skeleton-bar is-title"></span><span class="skeleton-bar is-short"></span></span>
+            </li>
+            <li class="preview-skeleton" aria-hidden="true">
+              <span class="skeleton-tile"></span>
+              <span class="skeleton-lines"><span class="skeleton-bar is-title"></span><span class="skeleton-bar is-short"></span></span>
+            </li>
+            <li class="preview-skeleton" aria-hidden="true">
+              <span class="skeleton-tile"></span>
+              <span class="skeleton-lines"><span class="skeleton-bar is-title"></span><span class="skeleton-bar is-short"></span></span>
+            </li>
+          </ul>
+
+          <div class="preview-error" id="previewError" hidden>
+            <h3>The live feed did not answer</h3>
+            <p>The job-board service may be busy. Try the feed again in a moment.</p>
+            <button class="btn btn-secondary" type="button" id="previewRetry">Try again</button>
+          </div>
+
+          <p class="live-panel-foot">Newest roles from the live Scrapy API, refreshed as the boards update.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="how-it-works" aria-labelledby="how-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="how-title">From scattered boards to one working list</h2>
+          <p>Four moves sit behind every lead on your desk. Each one happens on the server, so your browser only ever loads the clean result.</p>
+        </div>
+
+        <div class="bento">
+          <article class="bento-card span-7">
+            <div class="mock-panel" aria-hidden="true">
+              <p class="mock-label">Your search categories</p>
+              <div class="mock-chips">
+                <span class="mock-chip is-on"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3.2L13 4.5"/></svg>Software Engineering</span>
+                <span class="mock-chip is-on"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3.2L13 4.5"/></svg>Data &amp; Analytics</span>
+                <span class="mock-chip is-on"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3.2L13 4.5"/></svg>Design</span>
+                <span class="mock-chip">Product Management</span>
+                <span class="mock-chip">Marketing</span>
+              </div>
+            </div>
+            <div class="bento-copy">
+              <h3>Tell Scrapy what you place</h3>
+              <p>Choose three or four categories when you create a recruiter account. They follow your desk, and you can change them from Account whenever your focus shifts.</p>
+            </div>
+          </article>
+
+          <article class="bento-card is-ink span-5">
+            <div class="mock-sources" aria-hidden="true">
+              <span class="mock-source"><span class="board-mark mark-blue">R</span>Remotive</span>
+              <span class="mock-source"><span class="board-mark mark-soft">W</span>We Work Remotely</span>
+              <span class="mock-source"><span class="board-mark mark-teal">J</span>Jobicy</span>
+              <span class="mock-source"><span class="board-mark mark-blue">H</span>Himalayas</span>
+              <span class="mock-source"><span class="board-mark mark-soft">R</span>Remote OK</span>
+              <span class="mock-source"><span class="board-mark mark-teal">A</span>Arbeitnow</span>
+            </div>
+            <div class="bento-copy">
+              <h3>Scrapy fans out to every board</h3>
+              <p>One request reads seven public job boards in parallel, keeps the newest listings and records which boards answered.</p>
+            </div>
+          </article>
+
+          <article class="bento-card span-5">
+            <div class="mock-merge" aria-hidden="true">
+              <div class="merge-row">
+                <span class="merge-tile">R</span>
+                <span class="merge-text"><strong>Product Designer</strong><span>Remotive</span></span>
+              </div>
+              <div class="merge-row">
+                <span class="merge-tile is-alt">H</span>
+                <span class="merge-text"><strong>Product Designer</strong><span>Himalayas</span></span>
+              </div>
+              <div class="merge-arrow">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v15M6 13l6 6 6-6"/></svg>
+              </div>
+              <div class="merge-row is-final">
+                <span class="merge-check"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3.2L13 4.5"/></svg></span>
+                <span class="merge-text"><strong>Product Designer</strong><span>One lead, ready to open</span></span>
+              </div>
+            </div>
+            <div class="bento-copy">
+              <h3>Duplicates become one lead</h3>
+              <p>When the same role is posted on more than one board, Scrapy keeps a single entry so your call list stays clean.</p>
+            </div>
+          </article>
+
+          <article class="bento-card span-7">
+            <div class="mock-panel mock-lead" aria-hidden="true">
+              <div class="mock-lead-top">
+                <span class="merge-tile">N</span>
+                <span class="merge-text"><strong>Senior Data Analyst</strong><span>Northwind Labs</span></span>
+                <span class="mock-date">Posted today</span>
+              </div>
+              <div class="mock-tags">
+                <span class="tag tag-category">Data &amp; Analytics</span>
+                <span class="tag tag-company">Company post</span>
+                <span class="tag tag-plain">Remote</span>
+                <span class="tag tag-plain">Full-time</span>
+              </div>
+              <div class="mock-lines">
+                <span class="mock-line"></span>
+                <span class="mock-line is-mid"></span>
+              </div>
+            </div>
+            <div class="bento-copy">
+              <h3>Search, filter and open the source</h3>
+              <p>Search by title or company, narrow by category or board, and jump to the original posting in one click. Roles posted by companies sit in the same list with a clear label.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section companies-section" id="for-companies" aria-labelledby="companies-title">
+      <div class="wrap">
+        <div class="companies-panel">
+          <div class="companies-copy">
+            <h2 id="companies-title">Hiring? Put the role on every recruiter&rsquo;s desk.</h2>
+            <p>Create a company account, publish your open roles and manage them from one company desk. Each post joins the same lead list recruiters already search, marked as a company post.</p>
+
+            <ul class="company-steps">
+              <li>
+                <span class="step-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V8l8-4 8 4v12"/><path d="M9 20v-6h6v6"/></svg>
+                </span>
+                <div><strong>Create a company account</strong><span>Pick the Company role at sign-up and add your company name.</span></div>
+              </li>
+              <li>
+                <span class="step-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+                </span>
+                <div><strong>Publish the role</strong><span>Add the title, category, location, type, salary, link and a clear description.</span></div>
+              </li>
+              <li>
+                <span class="step-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>
+                </span>
+                <div><strong>Stay in control</strong><span>Edit the details, close the role to hide it from leads, reopen it later or delete it for good.</span></div>
+              </li>
+            </ul>
+
+            <div class="companies-actions">
+              <a class="btn btn-light btn-lg" href="signup.html?role=company">Post a job</a>
+              <a class="btn btn-outline-light btn-lg" href="signin.html">Company sign in</a>
+            </div>
+          </div>
+
+          <div class="company-mock" aria-hidden="true">
+            <div class="company-mock-head">
+              <span class="tag tag-company">Company post</span>
+              <span class="mock-status"><span class="status-dot"></span>Open</span>
+            </div>
+            <h3>Product Designer</h3>
+            <p class="company-mock-company">Northwind Labs</p>
+            <div class="mock-tags">
+              <span class="tag tag-category">Design</span>
+              <span class="tag tag-plain">Remote</span>
+              <span class="tag tag-plain">Full-time</span>
+            </div>
+            <div class="mock-lines">
+              <span class="mock-line"></span>
+              <span class="mock-line"></span>
+              <span class="mock-line is-mid"></span>
+            </div>
+            <p class="company-mock-note">
+              <span class="merge-check"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3.2L13 4.5"/></svg></span>
+              Appears in Job leads the moment you publish.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <div class="wrap faq-grid">
+        <div class="faq-intro">
+          <h2 id="faq-title">Questions before you open the desk</h2>
+          <p>What Scrapy does, where the leads come from and how recruiter and company accounts work.</p>
+          <a class="text-link" href="signup.html">Create an account <span aria-hidden="true">&rarr;</span></a>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item">
+            <h3>
+              <button class="faq-question" type="button" id="faq-q1" aria-expanded="true" aria-controls="faq-a1">
+                What does Scrapy do?
+                <svg class="faq-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7.5l5 5 5-5"/></svg>
+              </button>
+            </h3>
+            <div class="faq-answer" id="faq-a1" role="region" aria-labelledby="faq-q1">
+              <p>Scrapy pulls open jobs from public job boards and combines them with roles posted by companies on Scrapy, then sorts everything into one searchable lead list. Every lead shows the company, category, location, date and source.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <h3>
+              <button class="faq-question" type="button" id="faq-q2" aria-expanded="false" aria-controls="faq-a2">
+                Where do the job leads come from?
+                <svg class="faq-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7.5l5 5 5-5"/></svg>
+              </button>
+            </h3>
+            <div class="faq-answer" id="faq-a2" role="region" aria-labelledby="faq-q2" hidden>
+              <p>Live listings come from seven boards: Remotive, We Work Remotely, Jobicy, Himalayas, Remote OK, Working Nomads and Arbeitnow. Roles published by companies through Scrapy join the same list and are labelled Company post.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <h3>
+              <button class="faq-question" type="button" id="faq-q3" aria-expanded="false" aria-controls="faq-a3">
+                Is Scrapy free to use?
+                <svg class="faq-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7.5l5 5 5-5"/></svg>
+              </button>
+            </h3>
+            <div class="faq-answer" id="faq-a3" role="region" aria-labelledby="faq-q3" hidden>
+              <p>Yes. Creating a recruiter or company account is free, and there is no card step at sign-up or anywhere in the dashboard.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <h3>
+              <button class="faq-question" type="button" id="faq-q4" aria-expanded="false" aria-controls="faq-a4">
+                How do recruiter accounts work?
+                <svg class="faq-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7.5l5 5 5-5"/></svg>
+              </button>
+            </h3>
+            <div class="faq-answer" id="faq-a4" role="region" aria-labelledby="faq-q4" hidden>
+              <p>Choose three or four search categories when you sign up. Your dashboard opens on the live lead list, where you can search by title or company, filter by board or category, and open the original posting. You can edit your categories from Account.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <h3>
+              <button class="faq-question" type="button" id="faq-q5" aria-expanded="false" aria-controls="faq-a5">
+                How do companies post a job?
+                <svg class="faq-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7.5l5 5 5-5"/></svg>
+              </button>
+            </h3>
+            <div class="faq-answer" id="faq-a5" role="region" aria-labelledby="faq-q5" hidden>
+              <p>Create an account with the Company role and add your company name. From the company desk, publish the role with its title, category, location, type, salary, application link and description. It appears in Job leads immediately with a Company post label.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <h3>
+              <button class="faq-question" type="button" id="faq-q6" aria-expanded="false" aria-controls="faq-a6">
+                Can I change or remove a role I posted?
+                <svg class="faq-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7.5l5 5 5-5"/></svg>
+              </button>
+            </h3>
+            <div class="faq-answer" id="faq-a6" role="region" aria-labelledby="faq-q6" hidden>
+              <p>Yes. Open the company desk to edit the details, close the role so it leaves the lead list, reopen it whenever you are hiring again, or delete it permanently. Your profile keeps the name shown on every posting in sync.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-band" aria-labelledby="cta-title">
+      <div class="wrap">
+        <div class="cta-card">
+          <div class="cta-copy">
+            <h2 id="cta-title">Your next call is already on the board.</h2>
+            <p>Open a free account to search live leads, or post a role if you are hiring.</p>
+          </div>
+          <div class="cta-actions">
+            <a class="btn btn-light btn-lg" href="signup.html">Create an account</a>
+            <a class="btn btn-outline-light btn-lg" href="signup.html?role=company">Post a job</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div class="footer-brand">
+        <img class="footer-logo" src="assets/logo-light.png" alt="Scrapy" width="567" height="209">
+        <p>Live job leads from seven boards plus roles posted by companies, sorted into one clean list for recruiters.</p>
+      </div>
+
+      <nav class="footer-col" aria-label="Product">
+        <p class="footer-heading">Product</p>
+        <ul>
+          <li><a href="#how-it-works">How it works</a></li>
+          <li><a href="#live-leads">Live leads</a></li>
+          <li><a href="#for-companies">For companies</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer-col" aria-label="Account">
+        <p class="footer-heading">Account</p>
+        <ul>
+          <li><a href="signin.html">Sign in</a></li>
+          <li><a href="signup.html">Create recruiter account</a></li>
+          <li><a href="signup.html?role=company">Post a job</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <div class="wrap footer-bottom">
+      <p>&copy; <span data-year>2026</span> Scrapy.</p>
+      <p>Built by <a href="https://jesseodumenyah-portfolio.netlify.app/" target="_blank" rel="noopener">Jesse Odumenyah</a>.</p>
+    </div>
+  </footer>
+</body>
+</html>

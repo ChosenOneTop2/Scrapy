@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create an account — Scrapy</title>
+  <meta name="description" content="Create a free Scrapy account as a recruiter to search live job leads, or as a company to publish and manage open roles.">
+  <meta name="theme-color" content="#F2F5F8">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/public-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/ibm-plex-mono-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script src="api.js" defer></script>
+  <script src="signup.js" defer></script>
+</head>
+<body class="auth-page">
+  <a class="skip-link" href="#authMain">Skip to content</a>
+
+  <div class="auth-shell">
+    <aside class="auth-aside">
+      <div class="auth-aside-copy">
+        <h1>Open your desk on live roles.</h1>
+        <p>Recruiter accounts search leads from seven job boards plus company posts. Company accounts publish roles straight onto the same list.</p>
+
+        <ul class="auth-points">
+          <li>
+            <span class="auth-point-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7l2 2 4-4"/><path d="M13 8h6M5 15l2 2 4-4M13 16h6"/></svg>
+            </span>
+            <div>
+              <strong>Recruiters pick three or four categories</strong>
+              <span>Your categories follow your desk and can be changed from Account at any time.</span>
+            </div>
+          </li>
+          <li>
+            <span class="auth-point-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+            </span>
+            <div>
+              <strong>Companies post in a minute</strong>
+              <span>Publish a role with its details and link. Edit, close, reopen or remove it whenever you need.</span>
+            </div>
+          </li>
+          <li>
+            <span class="auth-point-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+            </span>
+            <div>
+              <strong>No card required</strong>
+              <span>Both account types are free to create and free to use.</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <p class="auth-aside-foot">Already have an account? <a href="signin.html">Sign in</a></p>
+    </aside>
+
+    <main class="auth-main" id="authMain">
+      <div class="auth-top">
+        <a class="brand" href="index.html" aria-label="Scrapy home">
+          <img class="brand-logo" src="assets/logo.png" alt="Scrapy" width="567" height="209">
+        </a>
+        <a class="auth-back" href="index.html"><span aria-hidden="true">&larr;</span> Back to home</a>
+      </div>
+
+      <section class="auth-card" aria-labelledby="signup-title">
+        <div class="auth-head">
+          <h1 id="signup-title">Create your account</h1>
+          <p>Choose how you will use Scrapy. Recruiter accounts search the leads; company accounts post roles. Both are free and no card is required.</p>
+        </div>
+
+        <form class="auth-form" id="signupForm" novalidate>
+          <div class="form-alert is-error" id="formAlert" role="alert" hidden>
+            <span id="formAlertText"></span>
+          </div>
+
+          <fieldset class="role-switch" id="roleSwitch">
+            <legend>I am signing up as</legend>
+            <label class="role-option" for="roleRecruiter">
+              <input id="roleRecruiter" type="radio" name="role" value="recruiter" checked>
+              <span class="role-radio" aria-hidden="true"></span>
+              <span class="role-text">
+                <strong>Recruiter</strong>
+                <span>Find companies with open roles</span>
+              </span>
+            </label>
+            <label class="role-option" for="roleCompany">
+              <input id="roleCompany" type="radio" name="role" value="company">
+              <span class="role-radio" aria-hidden="true"></span>
+              <span class="role-text">
+                <strong>Company</strong>
+                <span>Post roles and manage listings</span>
+              </span>
+            </label>
+          </fieldset>
+          <p class="field-error" id="roleError"></p>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="firstName">First name</label>
+              <input class="input" id="firstName" name="firstName" type="text" autocomplete="given-name" placeholder="First name" maxlength="60" required aria-describedby="firstNameError">
+              <p class="field-error" id="firstNameError"></p>
+            </div>
+            <div class="field">
+              <label for="lastName">Last name</label>
+              <input class="input" id="lastName" name="lastName" type="text" autocomplete="family-name" placeholder="Last name" maxlength="60" required aria-describedby="lastNameError">
+              <p class="field-error" id="lastNameError"></p>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="email">Email address</label>
+            <input class="input" id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@company.com" required aria-describedby="emailError">
+            <p class="field-error" id="emailError"></p>
+          </div>
+
+          <div class="field">
+            <label for="password">Password</label>
+            <div class="password-wrap">
+              <input class="input" id="password" name="password" type="password" autocomplete="new-password" placeholder="At least 8 characters" required aria-describedby="passwordHint passwordError">
+              <button class="password-toggle" id="togglePassword" type="button" aria-label="Show password" aria-pressed="false">Show</button>
+            </div>
+            <p class="field-hint" id="passwordHint">Use 8 characters or more.</p>
+            <p class="field-error" id="passwordError"></p>
+          </div>
+
+          <div class="field" id="companyNameField" hidden>
+            <label for="companyName">Company name</label>
+            <input class="input" id="companyName" name="companyName" type="text" autocomplete="organization" placeholder="Northwind Labs" maxlength="100" aria-describedby="companyNameError">
+            <p class="field-error" id="companyNameError"></p>
+          </div>
+
+          <div class="field" id="companyWebsiteField" hidden>
+            <label for="companyWebsite">Company website (optional)</label>
+            <input class="input" id="companyWebsite" name="companyWebsite" type="text" inputmode="url" autocomplete="url" placeholder="https://company.com" aria-describedby="companyWebsiteHint companyWebsiteError">
+            <p class="field-hint" id="companyWebsiteHint">Shown on your posts so recruiters can check your company.</p>
+            <p class="field-error" id="companyWebsiteError"></p>
+          </div>
+
+          <fieldset class="terms-fieldset" id="recruiterFields" aria-describedby="termsError">
+            <legend>Your search categories</legend>
+            <div class="terms-head">
+              <p class="field-hint" id="termsHint">Choose 3 or 4 categories to follow. You can change these later.</p>
+              <span class="terms-count" id="termsCount">0 chosen</span>
+            </div>
+            <div class="terms-state" id="termsState" role="status">Loading categories&hellip;</div>
+            <div class="terms-grid" id="searchTermsContainer" hidden></div>
+            <p class="field-error" id="termsError"></p>
+          </fieldset>
+
+          <button class="btn btn-primary btn-lg btn-block" id="signupSubmit" type="submit">Create account</button>
+        </form>
+
+        <p class="auth-switch">Already have an account? <a href="signin.html">Sign in</a></p>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

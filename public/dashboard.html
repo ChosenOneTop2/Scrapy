@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Job leads — Scrapy</title>
+  <meta name="description" content="Your Scrapy desk: search live job leads, manage company postings and update your account.">
+  <meta name="theme-color" content="#0F1B27">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/public-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/ibm-plex-mono-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="dashboard.css">
+  <script src="api.js" defer></script>
+  <script src="dashboard.js" defer></script>
+</head>
+<body class="dash-page">
+  <a class="skip-link" href="#dashMain">Skip to content</a>
+
+  <header class="dash-topbar">
+    <a class="brand" href="index.html" aria-label="Scrapy home">
+      <img class="brand-logo" src="assets/logo-light.png" alt="Scrapy" width="567" height="209">
+    </a>
+    <button class="dash-menu-btn" id="menuToggle" type="button" aria-expanded="false" aria-controls="dashSidebar" aria-label="Open navigation">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <span>Menu</span>
+    </button>
+  </header>
+
+  <div class="dash-scrim" id="dashScrim" hidden></div>
+
+  <div class="dash-shell">
+    <aside class="dash-sidebar" id="dashSidebar" aria-label="Dashboard navigation">
+      <div class="dash-sidebar-top">
+        <a class="brand" href="index.html" aria-label="Scrapy home">
+          <img class="brand-logo" src="assets/logo-light.png" alt="Scrapy" width="567" height="209">
+        </a>
+        <button class="dash-close" id="sidebarClose" type="button" aria-label="Close navigation">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+
+      <nav class="dash-nav" aria-label="Desk sections">
+        <button class="dash-nav-item" type="button" data-view="leads">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="7.5" width="17" height="12" rx="2.5"/><path d="M9 7.5V5.5h6v2M3.5 12.5h17"/></svg>
+          <span>Job leads</span>
+        </button>
+        <button class="dash-nav-item" type="button" data-view="company" id="navCompany" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V8l8-4 8 4v12"/><path d="M9 20v-6h6v6"/></svg>
+          <span>Company desk</span>
+        </button>
+        <button class="dash-nav-item" type="button" data-view="account">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20c1.2-3.6 4-5.5 7.5-5.5s6.3 1.9 7.5 5.5"/></svg>
+          <span>Account</span>
+        </button>
+      </nav>
+
+      <div class="dash-sidebar-foot">
+        <div class="dash-user">
+          <span class="dash-user-tile" id="userTile" aria-hidden="true">?</span>
+          <div class="dash-user-text">
+            <span class="dash-user-name" id="userName">Signed in</span>
+            <span class="dash-user-role" id="userRole">Account</span>
+          </div>
+        </div>
+        <button class="btn dash-signout" id="signoutBtn" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 5H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h4"/><path d="M15 8l4 4-4 4M19 12H9"/></svg>
+          <span>Sign out</span>
+        </button>
+      </div>
+    </aside>
+
+    <main class="dash-main" id="dashMain" tabindex="-1">
+      <div class="form-alert is-error dash-banner" id="dashBanner" role="alert" hidden>
+        <span id="dashBannerText"></span>
+        <button class="btn btn-secondary btn-sm" id="dashBannerRetry" type="button" hidden>Retry</button>
+      </div>
+
+      <section class="dash-view" id="view-leads" aria-labelledby="leadsTitle">
+        <header class="dash-head">
+          <div>
+            <h1 id="leadsTitle">Job leads</h1>
+            <p>Live roles pulled from job boards and posted by companies, newest first.</p>
+          </div>
+          <button class="btn btn-secondary" id="refreshBtn" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/><path d="M19.5 4.5V9H15"/></svg>
+            <span id="refreshLabel">Refresh boards</span>
+          </button>
+        </header>
+
+        <div class="dash-stats" aria-label="Lead summary">
+          <div class="stat-tile">
+            <p class="stat-label">Live leads</p>
+            <p class="stat-value" id="statTotal">&mdash;</p>
+            <p class="stat-note">Across all sources</p>
+          </div>
+          <div class="stat-tile">
+            <p class="stat-label">Matching now</p>
+            <p class="stat-value" id="statMatched">&mdash;</p>
+            <p class="stat-note" id="statMatchedNote">With current filters</p>
+          </div>
+          <div class="stat-tile">
+            <p class="stat-label">Company posts</p>
+            <p class="stat-value" id="statCompany">&mdash;</p>
+            <p class="stat-note">Open roles posted on Scrapy</p>
+          </div>
+          <div class="stat-tile">
+            <p class="stat-label">Boards online</p>
+            <p class="stat-value" id="statBoards">&mdash;</p>
+            <p class="stat-note" id="statBoardsNote">Job boards answering</p>
+          </div>
+        </div>
+
+        <form class="panel leads-toolbar" id="filterForm" role="search" aria-label="Filter job leads">
+          <div class="field toolbar-search">
+            <label for="searchInput">Search leads</label>
+            <input class="input" id="searchInput" name="q" type="search" placeholder="Title, company, skill or location" autocomplete="off" maxlength="100">
+          </div>
+          <div class="field">
+            <label for="categoryFilter">Category</label>
+            <select class="select" id="categoryFilter" name="category">
+              <option value="">All categories</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="sourceFilter">Source</label>
+            <select class="select" id="sourceFilter" name="source">
+              <option value="">All sources</option>
+            </select>
+          </div>
+          <div class="toolbar-actions">
+            <button class="btn btn-secondary" id="clearFilters" type="button">Clear filters</button>
+          </div>
+        </form>
+
+        <div class="leads-meta">
+          <p id="leadsCount" role="status">Loading leads&hellip;</p>
+          <p class="leads-synced" id="leadsSynced"></p>
+        </div>
+
+        <div class="state-card is-error" id="leadsError" hidden>
+          <span class="state-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4l9 16H3L12 4z"/><path d="M12 10v4M12 17h.01"/></svg>
+          </span>
+          <h2 id="leadsErrorTitle">Leads did not load</h2>
+          <p id="leadsErrorText">The job-board service did not answer. Check your connection and try again.</p>
+          <button class="btn btn-secondary" id="leadsRetry" type="button">Try again</button>
+        </div>
+
+        <div class="lead-list" id="leadList" aria-busy="true"></div>
+
+        <div class="state-card" id="leadsEmpty" hidden>
+          <span class="state-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+          </span>
+          <h2>No leads match those filters</h2>
+          <p>Try a broader search, a different category or another board. New roles arrive as the boards update.</p>
+          <button class="btn btn-secondary" id="leadsEmptyClear" type="button">Clear filters</button>
+        </div>
+
+        <nav class="pager" id="leadsPager" aria-label="Lead pages" hidden>
+          <p class="pager-range" id="pagerRange"></p>
+          <div class="pager-controls">
+            <button class="btn btn-secondary btn-sm" id="prevPage" type="button">Previous</button>
+            <button class="btn btn-secondary btn-sm" id="nextPage" type="button">Next</button>
+          </div>
+        </nav>
+      </section>
+
+      <section class="dash-view" id="view-company" aria-labelledby="companyTitle" hidden>
+        <header class="dash-head">
+          <div>
+            <h1 id="companyTitle">Company desk</h1>
+            <p id="companySubtitle">Post roles for your company and keep them up to date. Open roles appear in Job leads with a Company post label.</p>
+          </div>
+        </header>
+
+        <div class="dash-stats dash-stats-3" aria-label="Company postings summary">
+          <div class="stat-tile">
+            <p class="stat-label">Open roles</p>
+            <p class="stat-value" id="companyStatOpen">&mdash;</p>
+            <p class="stat-note">Visible in Job leads</p>
+          </div>
+          <div class="stat-tile">
+            <p class="stat-label">Closed roles</p>
+            <p class="stat-value" id="companyStatClosed">&mdash;</p>
+            <p class="stat-note">Hidden from Job leads</p>
+          </div>
+          <div class="stat-tile">
+            <p class="stat-label">Total posted</p>
+            <p class="stat-value" id="companyStatTotal">&mdash;</p>
+            <p class="stat-note">Including closed roles</p>
+          </div>
+        </div>
+
+        <div class="company-grid">
+          <section class="panel" id="jobFormPanel" aria-labelledby="jobFormTitle">
+            <div class="panel-head">
+              <h2 id="jobFormTitle">Post a role</h2>
+              <p id="jobFormSubtitle">Fill in the role details. It appears in Job leads as soon as you publish.</p>
+            </div>
+
+            <div class="form-alert is-error" id="jobMetaAlert" role="alert" hidden>
+              <span>Categories could not load. Check your connection and retry.</span>
+              <button class="btn btn-secondary btn-sm" id="jobMetaRetry" type="button">Try again</button>
+            </div>
+            <div class="form-alert is-success" id="jobAlert" role="status" hidden>
+              <span id="jobAlertText"></span>
+            </div>
+
+            <form class="job-form" id="jobForm" novalidate>
+              <div class="field">
+                <label for="jobTitleInput">Job title</label>
+                <input class="input" id="jobTitleInput" name="title" type="text" maxlength="120" placeholder="e.g. Senior Backend Engineer" required aria-describedby="jobTitleError">
+                <p class="field-error" id="jobTitleError"></p>
+              </div>
+
+              <div class="field-row">
+                <div class="field">
+                  <label for="jobCategoryInput">Category</label>
+                  <select class="select" id="jobCategoryInput" name="category" required aria-describedby="jobCategoryError">
+                    <option value="">Choose a category</option>
+                  </select>
+                  <p class="field-error" id="jobCategoryError"></p>
+                </div>
+                <div class="field">
+                  <label for="jobTypeInput">Job type</label>
+                  <select class="select" id="jobTypeInput" name="jobType" required aria-describedby="jobTypeError">
+                    <option value="Full-time">Full-time</option>
+                    <option value="Part-time">Part-time</option>
+                    <option value="Contract">Contract</option>
+                    <option value="Internship">Internship</option>
+                    <option value="Temporary">Temporary</option>
+                    <option value="Freelance">Freelance</option>
+                  </select>
+                  <p class="field-error" id="jobTypeError"></p>
+                </div>
+              </div>
+
+              <div class="field-row">
+                <div class="field">
+                  <label for="jobLocationInput">Location</label>
+                  <input class="input" id="jobLocationInput" name="location" type="text" maxlength="100" placeholder="Remote, or city and country" aria-describedby="jobLocationError">
+                  <p class="field-error" id="jobLocationError"></p>
+                </div>
+                <div class="field">
+                  <label for="jobSalaryInput">Salary (optional)</label>
+                  <input class="input" id="jobSalaryInput" name="salary" type="text" maxlength="80" placeholder="e.g. $90,000 – $110,000" aria-describedby="jobSalaryError">
+                  <p class="field-error" id="jobSalaryError"></p>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="jobUrlInput">Application link (optional)</label>
+                <input class="input" id="jobUrlInput" name="url" type="text" inputmode="url" placeholder="https://company.com/jobs/role" aria-describedby="jobUrlHint jobUrlError">
+                <p class="field-hint" id="jobUrlHint">Where recruiters and candidates should apply.</p>
+                <p class="field-error" id="jobUrlError"></p>
+              </div>
+
+              <div class="field">
+                <label for="jobDescriptionInput">Role description</label>
+                <textarea class="textarea" id="jobDescriptionInput" name="description" rows="5" maxlength="5000" placeholder="What the role covers, who it suits and what the team works on." required aria-describedby="jobDescriptionHint jobDescriptionError"></textarea>
+                <div class="field-foot">
+                  <p class="field-hint" id="jobDescriptionHint">At least 20 characters.</p>
+                  <span class="char-count" id="jobDescriptionCount">0 / 5000</span>
+                </div>
+                <p class="field-error" id="jobDescriptionError"></p>
+              </div>
+
+              <div class="job-form-actions">
+                <button class="btn btn-primary btn-lg" id="jobSubmit" type="submit">Publish role</button>
+                <button class="btn btn-secondary btn-lg" id="jobCancelEdit" type="button" hidden>Cancel edit</button>
+              </div>
+            </form>
+          </section>
+
+          <section class="panel" id="jobListPanel" aria-labelledby="postingsTitle">
+            <div class="panel-head">
+              <h2 id="postingsTitle">Your postings</h2>
+              <p>Open roles appear in Job leads with a Company post label. Closed roles stay here until you reopen or delete them.</p>
+            </div>
+
+            <div class="form-alert is-success" id="companyListAlert" role="status" hidden>
+              <span id="companyListAlertText"></span>
+            </div>
+
+            <div class="posting-list" id="companyJobList" aria-busy="true"></div>
+
+            <div class="state-card state-card-inline is-error" id="companyJobsError" hidden>
+              <h2>Your postings did not load</h2>
+              <p id="companyJobsErrorText">The company desk could not be reached. Check your connection and try again.</p>
+              <button class="btn btn-secondary" id="companyJobsRetry" type="button">Try again</button>
+            </div>
+
+            <div class="state-card state-card-inline" id="companyJobsEmpty" hidden>
+              <span class="state-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="7.5" width="17" height="12" rx="2.5"/><path d="M9 7.5V5.5h6v2M3.5 12.5h17"/></svg>
+              </span>
+              <h2>No roles posted yet</h2>
+              <p>Publish your first role with the form and it will appear in Job leads right away.</p>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <section class="dash-view" id="view-account" aria-labelledby="accountTitle" hidden>
+        <header class="dash-head">
+          <div>
+            <h1 id="accountTitle">Account</h1>
+            <p>Keep your details and desk preferences up to date.</p>
+          </div>
+        </header>
+
+        <div class="account-layout">
+          <section class="panel" aria-labelledby="accountFormTitle">
+            <div class="panel-head">
+              <h2 id="accountFormTitle">Your details</h2>
+              <p id="accountFormSubtitle">These details identify you on Scrapy.</p>
+            </div>
+
+            <div class="form-alert is-error" id="accountAlert" role="alert" hidden>
+              <span id="accountAlertText"></span>
+            </div>
+
+            <form class="account-form" id="accountForm" novalidate>
+              <div class="field-row">
+                <div class="field">
+                  <label for="accountFirstName">First name</label>
+                  <input class="input" id="accountFirstName" type="text" autocomplete="given-name" maxlength="60" required aria-describedby="accountFirstNameError">
+                  <p class="field-error" id="accountFirstNameError"></p>
+                </div>
+                <div class="field">
+                  <label for="accountLastName">Last name</label>
+                  <input class="input" id="accountLastName" type="text" autocomplete="family-name" maxlength="60" required aria-describedby="accountLastNameError">
+                  <p class="field-error" id="accountLastNameError"></p>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="accountEmail">Email address</label>
+                <input class="input" id="accountEmail" type="email" readonly aria-describedby="accountEmailHint">
+                <p class="field-hint" id="accountEmailHint">Email is used to sign in and cannot be changed here.</p>
+              </div>
+
+              <div class="field" id="accountCompanyNameField" hidden>
+                <label for="accountCompanyName">Company name</label>
+                <input class="input" id="accountCompanyName" type="text" autocomplete="organization" maxlength="100" aria-describedby="accountCompanyNameHint accountCompanyNameError">
+                <p class="field-hint" id="accountCompanyNameHint">Changing this updates the company name on every role you posted.</p>
+                <p class="field-error" id="accountCompanyNameError"></p>
+              </div>
+
+              <div class="field" id="accountCompanyWebsiteField" hidden>
+                <label for="accountCompanyWebsite">Company website (optional)</label>
+                <input class="input" id="accountCompanyWebsite" type="text" inputmode="url" autocomplete="url" placeholder="https://company.com" aria-describedby="accountCompanyWebsiteError">
+                <p class="field-error" id="accountCompanyWebsiteError"></p>
+              </div>
+
+              <fieldset class="terms-fieldset" id="accountTermsField" aria-describedby="accountTermsError" hidden>
+                <legend>Your search categories</legend>
+                <div class="terms-head">
+                  <p class="field-hint">Choose 3 or 4 categories to follow.</p>
+                  <span class="terms-count" id="accountTermsCount">0 chosen</span>
+                </div>
+                <div class="terms-state" id="accountTermsState" role="status">Loading categories&hellip;</div>
+                <div class="terms-grid" id="accountTermsGrid" hidden></div>
+                <p class="field-error" id="accountTermsError"></p>
+              </fieldset>
+
+              <div class="job-form-actions">
+                <button class="btn btn-primary btn-lg" id="accountSubmit" type="submit">Save changes</button>
+              </div>
+            </form>
+          </section>
+
+          <aside class="panel account-summary" aria-labelledby="accountSummaryTitle">
+            <div class="panel-head">
+              <h2 id="accountSummaryTitle">Account summary</h2>
+              <p>What your account is set up for.</p>
+            </div>
+
+            <div class="account-identity">
+              <span class="account-tile" id="accountSummaryTile" aria-hidden="true">?</span>
+              <div>
+                <p class="account-name" id="accountSummaryName"></p>
+                <p class="account-email" id="accountSummaryEmail"></p>
+              </div>
+            </div>
+
+            <dl class="account-facts">
+              <div>
+                <dt>Account type</dt>
+                <dd id="accountSummaryRole"></dd>
+              </div>
+              <div id="accountSummaryCompanyRow" hidden>
+                <dt>Company</dt>
+                <dd id="accountSummaryCompany"></dd>
+              </div>
+              <div id="accountSummaryWebsiteRow" hidden>
+                <dt>Website</dt>
+                <dd id="accountSummaryWebsite"></dd>
+              </div>
+              <div>
+                <dt>Member since</dt>
+                <dd id="accountSummarySince"></dd>
+              </div>
+            </dl>
+
+            <button class="btn btn-secondary btn-block" id="accountSignout" type="button">Sign out</button>
+          </aside>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <dialog class="lead-dialog" id="leadDialog" aria-labelledby="leadDialogTitle">
+    <div class="lead-dialog-head">
+      <div class="lead-dialog-id">
+        <span class="lead-dialog-tile" id="leadDialogTile" aria-hidden="true">?</span>
+        <div>
+          <h2 id="leadDialogTitle">Role</h2>
+          <p id="leadDialogCompany"></p>
+        </div>
+      </div>
+      <button class="icon-btn" id="leadDialogClose" type="button" aria-label="Close role details">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+
+    <div class="mock-tags" id="leadDialogTags"></div>
+
+    <dl class="lead-dialog-grid">
+      <div>
+        <dt>Source</dt>
+        <dd id="leadDialogSource"></dd>
+      </div>
+      <div>
+        <dt>Category</dt>
+        <dd id="leadDialogCategory"></dd>
+      </div>
+      <div>
+        <dt>Location</dt>
+        <dd id="leadDialogLocation"></dd>
+      </div>
+      <div>
+        <dt>Job type</dt>
+        <dd id="leadDialogType"></dd>
+      </div>
+      <div>
+        <dt>Salary</dt>
+        <dd id="leadDialogSalary"></dd>
+      </div>
+      <div>
+        <dt>Posted</dt>
+        <dd id="leadDialogPosted"></dd>
+      </div>
+    </dl>
+
+    <div class="lead-dialog-desc">
+      <h3>Role overview</h3>
+      <p id="leadDialogDescription"></p>
+    </div>
+
+    <div class="lead-dialog-actions">
+      <a class="btn btn-primary" id="leadDialogLink" href="#" target="_blank" rel="noopener noreferrer" hidden>
+        <span>Open original posting</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8"/><path d="M11 6H7a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2v-4"/></svg>
+      </a>
+      <button class="btn btn-secondary" id="leadDialogDone" type="button">Close</button>
+    </div>
+  </dialog>
+</body>
+</html>

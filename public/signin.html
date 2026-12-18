@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign in — Scrapy</title>
+  <meta name="description" content="Sign in to your Scrapy recruiter or company account to open live job leads and manage your hiring desk.">
+  <meta name="theme-color" content="#F2F5F8">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/public-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/ibm-plex-mono-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script src="api.js" defer></script>
+  <script src="signin.js" defer></script>
+</head>
+<body class="auth-page">
+  <a class="skip-link" href="#authMain">Skip to content</a>
+
+  <div class="auth-shell">
+    <aside class="auth-aside">
+      <div class="auth-aside-copy">
+        <h1>Welcome back to the lead desk.</h1>
+        <p>Sign in to search live roles from seven job boards and roles posted by companies, all sorted into one clean list.</p>
+
+        <ul class="auth-points">
+          <li>
+            <span class="auth-point-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7l2 2 4-4"/><path d="M13 8h6M5 15l2 2 4-4M13 16h6"/></svg>
+            </span>
+            <div>
+              <strong>One list, every source</strong>
+              <span>Scraped leads and company posts sit together, with duplicates removed.</span>
+            </div>
+          </li>
+          <li>
+            <span class="auth-point-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c2.5 2.6 2.5 13.4 0 16M12 4c-2.5 2.6-2.5 13.4 0 16"/></svg>
+            </span>
+            <div>
+              <strong>Live board coverage</strong>
+              <span>Remotive, We Work Remotely, Jobicy, Himalayas, Remote OK, Working Nomads and Arbeitnow.</span>
+            </div>
+          </li>
+          <li>
+            <span class="auth-point-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V8l8-4 8 4v12"/><path d="M9 20v-6h6v6"/></svg>
+            </span>
+            <div>
+              <strong>For recruiters and companies</strong>
+              <span>Recruiters search the leads. Companies publish roles onto the same desk.</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <p class="auth-aside-foot">Scrapy reads the boards live, so every sign-in opens on roles that are open now.</p>
+    </aside>
+
+    <main class="auth-main" id="authMain">
+      <div class="auth-top">
+        <a class="brand" href="index.html" aria-label="Scrapy home">
+          <img class="brand-logo" src="assets/logo.png" alt="Scrapy" width="567" height="209">
+        </a>
+        <a class="auth-back" href="index.html"><span aria-hidden="true">&larr;</span> Back to home</a>
+      </div>
+
+      <section class="auth-card" aria-labelledby="signin-title">
+        <div class="auth-head">
+          <h1 id="signin-title">Sign in</h1>
+          <p>Use the email and password from your recruiter or company account.</p>
+        </div>
+
+        <form class="auth-form" id="signinForm" novalidate>
+          <div class="form-alert is-info" id="formAlert" role="status" hidden>
+            <span id="formAlertText"></span>
+          </div>
+
+          <div class="field">
+            <label for="loginEmail">Email address</label>
+            <input class="input" id="loginEmail" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@company.com" required aria-describedby="loginEmailError">
+            <p class="field-error" id="loginEmailError"></p>
+          </div>
+
+          <div class="field">
+            <label for="loginPassword">Password</label>
+            <div class="password-wrap">
+              <input class="input" id="loginPassword" name="password" type="password" autocomplete="current-password" placeholder="Your password" required aria-describedby="loginPasswordError">
+              <button class="password-toggle" id="togglePassword" type="button" aria-label="Show password" aria-pressed="false">Show</button>
+            </div>
+            <p class="field-error" id="loginPasswordError"></p>
+          </div>
+
+          <button class="btn btn-primary btn-lg btn-block" id="signinSubmit" type="submit">Sign in</button>
+        </form>
+
+        <p class="auth-switch">New to Scrapy? <a href="signup.html">Create a recruiter account</a> or <a href="signup.html?role=company">sign up as a company</a>.</p>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
