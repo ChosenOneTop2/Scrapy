@@ -1,330 +1,328 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Scrapy - Landing Page</title>
-    <link rel="stylesheet" href="style.css" />
-  </head>
-  <body>
-    <header>
-      <img
-        src="scrapy_logo_main-removebg-preview.png"
-        alt="Scrapy Logo"
-        class="logo-img"
-      />
-      <a href="signin.html" class="signin-btn">Sign In</a>
-    </header>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scrapy — Job leads for staffing and recruiting agencies</title>
+  <meta name="description" content="Scrapy collects job postings from job boards and company career pages, removes duplicates and gives staffing and recruiting agencies one clean list of employers with open roles.">
+  <meta name="theme-color" content="#F2F5F8">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Scrapy">
+  <meta property="og:title" content="Scrapy — Find the companies that are hiring right now">
+  <meta property="og:description" content="Job-lead scraping for staffing and recruiting agencies. Collect open roles, cut the duplicates and keep a short list of employers worth a call.">
+  <meta property="og:url" content="https://scrapyy.netlify.app/">
+  <meta property="og:image" content="https://scrapyy.netlify.app/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/public-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-    <section class="hero">
-      <div class="hero-container">
-        <div class="hero-text">
-          <h1 class="hero-title">Welcome to Scrapy</h1>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html" aria-label="Scrapy home">
+        <img class="brand-logo" src="assets/logo.png" alt="Scrapy" width="567" height="209">
+      </a>
 
-          <div class="hero-subtitle">
-            <h2>Smarter Job Discovery</h2>
-            <p class="hero-tagline">Find the right opportunities faster</p>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+        <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16"/>
+        </svg>
+        <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18"/>
+        </svg>
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <a href="#how-it-works">How it works</a>
+        <a href="#benefits">Why Scrapy</a>
+        <a href="#faq">FAQ</a>
+        <div class="nav-actions">
+          <a class="btn btn-ghost" href="signin.html">Sign in</a>
+          <a class="btn btn-primary" href="signup.html">Create account</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <h1 id="hero-title">Find the companies that are hiring right now.</h1>
+          <p class="hero-lead">Scrapy collects job postings from job boards and company career pages, sorts out the duplicates and gives staffing and recruiting agencies one clean list of employers with open roles.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary btn-lg" href="signup.html">Create an account</a>
+            <a class="btn btn-secondary btn-lg" href="signin.html">Sign in</a>
           </div>
+          <p class="hero-note">Free to start. No credit card required.</p>
+        </div>
 
-          <p class="hero-description">
-            Scrapy collects and organizes job listings from across the web,
-            saving you time and helping you focus on what matters — landing your
-            next role.
-          </p>
+        <figure class="hero-art">
+          <img src="assets/robot-jobs.jpg" alt="A robot sweeping job postings from a job board into one tidy jobs list" width="1280" height="853" fetchpriority="high" decoding="async">
+        </figure>
+      </div>
+    </section>
 
-          <div class="hero-cta">
-            <a href="signup.html" class="signup-btn">
-              Create an Account
-              <svg
-                class="arrow-icon"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  stroke-width="2"
-                  d="M13 7l5 5m0 0l-5 5m5-5H6"
-                />
+    <section class="section" id="how-it-works" aria-labelledby="how-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="how-title">From scattered job boards to one working list</h2>
+          <p>Three steps, built around how a recruiting desk actually finds new work. No spreadsheets to keep in sync.</p>
+        </div>
+
+        <ol class="steps">
+          <li class="step">
+            <span class="step-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="6.5"/>
+                <path d="M16 16l4.5 4.5"/>
               </svg>
-            </a>
-            <p class="hero-note">No credit card required • Free to start</p>
-          </div>
-        </div>
+            </span>
+            <h3>Choose your terms</h3>
+            <p>Pick three or four roles or skills at sign-up, such as &ldquo;warehouse supervisor&rdquo; or &ldquo;React developer&rdquo;. Scrapy searches for those terms across job boards and career pages.</p>
+          </li>
 
-        <div class="hero-image">
-          <img src="robot-jobs.jpg" alt="Robot scraping jobs illustration" />
-        </div>
-      </div>
+          <li class="step">
+            <span class="step-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 6h16M7 12h10M10 18h4"/>
+              </svg>
+            </span>
+            <h3>Get one clean list</h3>
+            <p>Postings are collected in one place and matched against each other, so the same role posted on several boards appears once, under one employer.</p>
+          </li>
 
-      <div class="decorative-circle circle-1"></div>
-      <div class="decorative-circle circle-2"></div>
-    </section>
-
-    <section class="scraper-tools">
-      <h2 class="section-title">
-        Scrapy Tools to Find Your Ideal Clients in No Time!
-      </h2>
-
-      <div class="tools-container">
-        <div class="tool-card">
-          <div class="tool-icon">
-            <img src="section 3 img 1.png" alt="Search Icon" />
-          </div>
-          <h3>Search & Click</h3>
-          <p>
-            Simply search for your desired job title and skills. Then, with a
-            single click, Scrapy unlocks a wealth of information.
-          </p>
-        </div>
-
-        <div class="tool-card">
-          <div class="tool-icon">
-            <img src="section 3 img 2.png" alt="Client List Icon" />
-          </div>
-          <h3>Targeted Client List</h3>
-          <p>
-            Scrapy, a job scraping software, identifies companies actively
-            hiring for that specific skillset. Say goodbye to irrelevant
-            postings and wasted time!
-          </p>
-        </div>
-
-        <div class="tool-card">
-          <div class="tool-icon">
-            <img src="section 3 3.jpg" alt="Download Icon" />
-          </div>
-          <h3>Create Company Account</h3>
-          <p>
-            Set up a dedicated company profile to manage your top notch employee
-            needs. Access tailored tools and collaborate with your team
-            seamlessly all from one secure account.
-          </p>
-        </div>
+          <li class="step">
+            <span class="step-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 5h5v5"/>
+                <path d="M19 5l-8 8"/>
+                <path d="M19 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h4"/>
+              </svg>
+            </span>
+            <h3>Open the original posting</h3>
+            <p>Each lead shows the title, category, date posted and source, with a link back to the posting so you can read the full brief and reach out while the role is open.</p>
+          </li>
+        </ol>
       </div>
     </section>
 
-    <section class="benefits-section">
-      <h2 class="benefits-title">Scrapy Key Benefits</h2>
-      <div class="benefits-container">
-        <ul class="benefits-list">
+    <section class="section section-surface" id="benefits" aria-labelledby="benefits-title">
+      <div class="wrap benefits-grid">
+        <div class="benefits-intro">
+          <h2 id="benefits-title">Built for the way agencies look for work</h2>
+          <p>Recruiters lose hours scanning boards for roles worth a call. Scrapy does the scanning and leaves you the decisions.</p>
+          <a class="text-link" href="signup.html">Create an account <span aria-hidden="true">&rarr;</span></a>
+        </div>
+
+        <ul class="benefit-list">
           <li>
-            <span class="check-icon">✔</span>
-            One-Click solution to get job postings & new clients month after
-            month.
+            <span class="benefit-check" aria-hidden="true">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 10.5l4 4 8-9"/>
+              </svg>
+            </span>
+            <div>
+              <h3>Leads from several boards</h3>
+              <p>Postings are collected from job boards, staffing sites and company career pages into one list, so you are not checking five tabs before lunch.</p>
+            </div>
           </li>
+
           <li>
-            <span class="check-icon">✔</span>
-            Eliminate duplicates & get only the list of direct clients.
+            <span class="benefit-check" aria-hidden="true">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 10.5l4 4 8-9"/>
+              </svg>
+            </span>
+            <div>
+              <h3>Filter by category, search by title</h3>
+              <p>Narrow the list to the roles on your desk, whether that is software, healthcare, logistics or finance.</p>
+            </div>
           </li>
+
           <li>
-            <span class="check-icon">✔</span>
-            Get direct clients that are hiring currently. Get additional company
-            information such as id, date created & industry that you do not get
-            on job boards.
+            <span class="benefit-check" aria-hidden="true">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 10.5l4 4 8-9"/>
+              </svg>
+            </span>
+            <div>
+              <h3>The source is one click away</h3>
+              <p>Every lead links back to the original posting, so you can read the full description before you pick up the phone.</p>
+            </div>
           </li>
+
           <li>
-            <span class="check-icon">✔</span>
-            Build prospect lists from any industry in no time.
+            <span class="benefit-check" aria-hidden="true">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 10.5l4 4 8-9"/>
+              </svg>
+            </span>
+            <div>
+              <h3>Dates you can trust</h3>
+              <p>Each lead shows when it was posted, so the newest roles rise to the top of your call list.</p>
+            </div>
           </li>
+
           <li>
-            <span class="check-icon">✔</span>
-            Show job postings with ease from multiple job boards.
+            <span class="benefit-check" aria-hidden="true">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 10.5l4 4 8-9"/>
+              </svg>
+            </span>
+            <div>
+              <h3>A short list, not a flood</h3>
+              <p>You choose three or four search terms, which keeps the dashboard focused on the work you actually place.</p>
+            </div>
           </li>
         </ul>
       </div>
     </section>
 
-    <section class="faq-section">
-      <h2 class="faq-title">Scrapy – Frequently Asked Questions</h2>
-
-      <div class="faq-container">
-        <div class="faq-item">
-          <button class="faq-question">
-            What is Scrapy?
-            <span class="chevron">&#9662;</span>
-          </button>
-          <div class="faq-answer">
-            <p>
-              Scrapy is a job scraping tool designed to automatically collect
-              job postings from across the web. It gathers structured
-              information such as job titles, descriptions, company names, and
-              locations from job boards, company career pages, and recruitment
-              platforms. Instead of spending hours copying job postings
-              manually, Scrapy does the work for you. This allows recruiters and
-              companies to focus on analyzing trends, connecting with potential
-              candidates, and filling job orders more efficiently.
-            </p>
-          </div>
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <div class="wrap faq-grid">
+        <div class="faq-intro">
+          <h2 id="faq-title">Questions recruiters ask before they start</h2>
+          <p>What Scrapy does, where the leads come from and how the account works.</p>
         </div>
 
-        <div class="faq-item">
-          <button class="faq-question">
-            How can companies use Scrapy?
-            <span class="chevron">&#9662;</span>
-          </button>
-          <div class="faq-answer">
-            <p>
-              Companies can use Scrapy to streamline their hiring process by
-              automatically pulling data from multiple sources into one
-              organized database. This eliminates the need to manually track
-              postings across various job boards. By using Scrapy, companies
-              gain access to a constantly updated list of available talent and
-              can monitor which competitors are hiring. It helps staffing
-              agencies and recruiters quickly identify new opportunities, build
-              lists of actively hiring companies, and reduce time wasted on
-              irrelevant job leads.
-            </p>
+        <div class="faq-list">
+          <div class="faq-item">
+            <h3>
+              <button class="faq-question" type="button" id="faq-q1" aria-expanded="true" aria-controls="faq-a1">
+                What is Scrapy?
+                <svg class="faq-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 7.5l5 5 5-5"/>
+                </svg>
+              </button>
+            </h3>
+            <div class="faq-answer" id="faq-a1" role="region" aria-labelledby="faq-q1">
+              <p>Scrapy is a job-lead tool for staffing agencies and recruiters. It collects job postings from job boards, company career pages and recruitment sites, then organises them into one searchable list with titles, categories, dates and links to the original posting.</p>
+            </div>
           </div>
-        </div>
 
-        <div class="faq-item">
-          <button class="faq-question">
-            How does Scrapy help recruiters?
-            <span class="chevron">&#9662;</span>
-          </button>
-          <div class="faq-answer">
-            <p>
-              Scrapy helps recruiters by eliminating the manual effort involved
-              in sourcing job leads and client prospects. Recruiters can scrape
-              job postings from multiple platforms and filter the data to focus
-              only on active hiring opportunities. With this information, they
-              can approach companies that are already looking for talent, making
-              outreach more effective. Additionally, Scrapy ensures recruiters
-              avoid duplicates, access verified company details, and save time
-              that can be better spent on candidate engagement and placement
-              activities.
-            </p>
+          <div class="faq-item">
+            <h3>
+              <button class="faq-question" type="button" id="faq-q2" aria-expanded="false" aria-controls="faq-a2">
+                Who is Scrapy for?
+                <svg class="faq-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 7.5l5 5 5-5"/>
+                </svg>
+              </button>
+            </h3>
+            <div class="faq-answer" id="faq-a2" role="region" aria-labelledby="faq-q2" hidden>
+              <p>Recruiting agencies, solo recruiters and hiring teams that want to find employers with open roles. If your week starts with finding out who is hiring, Scrapy is built for that first step.</p>
+            </div>
           </div>
-        </div>
 
-        <div class="faq-item">
-          <button class="faq-question">
-            What is the best Scrapy tool to get new clients?
-            <span class="chevron">&#9662;</span>
-          </button>
-          <div class="faq-answer">
-            <p>
-              The best Scrapy tool for getting new clients is one that focuses
-              on job order scraping from multiple sources, such as job boards,
-              staffing sites, and company career pages. By collecting data on
-              businesses that are actively hiring, recruiters and agencies can
-              directly approach companies with open positions. This saves time
-              on cold outreach and ensures that you are always targeting
-              organizations that need staffing support right now. Tools that
-              include features like automated lead collection, filtering by
-              industry/location, and exporting leads to CRM systems give the
-              highest advantage for client acquisition.
-            </p>
+          <div class="faq-item">
+            <h3>
+              <button class="faq-question" type="button" id="faq-q3" aria-expanded="false" aria-controls="faq-a3">
+                How does Scrapy help recruiters find new clients?
+                <svg class="faq-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 7.5l5 5 5-5"/>
+                </svg>
+              </button>
+            </h3>
+            <div class="faq-answer" id="faq-a3" role="region" aria-labelledby="faq-q3" hidden>
+              <p>Instead of copying postings by hand, you search one list and filter by category. Each lead shows the job title, the category, when it was posted and a link to the source, so you can decide quickly which employers are worth a call.</p>
+            </div>
           </div>
-        </div>
 
-        <div class="faq-item">
-          <button class="faq-question">
-            What are the benefits of Scrapy?
-            <span class="chevron">&#9662;</span>
-          </button>
-          <div class="faq-answer">
-            <p>
-              Scrapy offers multiple benefits for recruiters, staffing agencies,
-              and businesses:
-            </p>
-            <ul>
-              <li>
-                Automates job lead collection, saving hours of manual work.
-              </li>
-              <li>
-                Provides real-time visibility into hiring trends and company
-                demands.
-              </li>
-              <li>
-                Helps recruiters focus on businesses that are actively hiring,
-                increasing conversion rates.
-              </li>
-              <li>
-                Reduces missed opportunities by scraping from multiple platforms
-                at once.
-              </li>
-              <li>
-                Improves productivity by organizing job orders into a single,
-                easy-to-use dashboard.
-              </li>
-              <li>
-                Supports smarter decision-making by showing patterns in
-                industries and locations.
-              </li>
-            </ul>
-            <p>
-              Overall, Scrapy helps you work faster, identify real
-              opportunities, and grow your recruiting business more effectively.
-            </p>
+          <div class="faq-item">
+            <h3>
+              <button class="faq-question" type="button" id="faq-q4" aria-expanded="false" aria-controls="faq-a4">
+                Where do the job listings come from?
+                <svg class="faq-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 7.5l5 5 5-5"/>
+                </svg>
+              </button>
+            </h3>
+            <div class="faq-answer" id="faq-a4" role="region" aria-labelledby="faq-q4" hidden>
+              <p>Leads come from public job boards and company career pages collected by the Scrapy service. Each entry links back to its source, and roles posted by employers through the platform are labelled as company posts.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <h3>
+              <button class="faq-question" type="button" id="faq-q5" aria-expanded="false" aria-controls="faq-a5">
+                Do I need a credit card to create an account?
+                <svg class="faq-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 7.5l5 5 5-5"/>
+                </svg>
+              </button>
+            </h3>
+            <div class="faq-answer" id="faq-a5" role="region" aria-labelledby="faq-q5" hidden>
+              <p>No. Create an account with your name, email and password, choose at least three search terms, and sign in to open your dashboard. There is no card step.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <h3>
+              <button class="faq-question" type="button" id="faq-q6" aria-expanded="false" aria-controls="faq-a6">
+                How many search terms can I choose?
+                <svg class="faq-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 7.5l5 5 5-5"/>
+                </svg>
+              </button>
+            </h3>
+            <div class="faq-answer" id="faq-a6" role="region" aria-labelledby="faq-q6" hidden>
+              <p>Between three and four. The dashboard is built around a focused list, so the sign-up form asks for at least three terms and caps the selection at four.</p>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="promo-section">
-      <div class="promo-content">
-        <h2>Tired of endless manual job posting and searching for clients?</h2>
-        <p>
-          Scrapy is a job scraping software that helps staffing & recruiting
-          agencies like yours find ideal clients and build targeted prospect
-          lists in just a few clicks. Start today and experience the magic!
-        </p>
-
-        <div class="promo-btn-container">
-          <a href="signup.html" class="promo-btn">Start Using Now</a>
+    <section class="cta-band" aria-labelledby="cta-title">
+      <div class="wrap cta-inner">
+        <div class="cta-copy">
+          <h2 id="cta-title">Stop copying job posts by hand.</h2>
+          <p>Create an account, choose your search terms and open a dashboard of employers with open roles.</p>
+        </div>
+        <div class="cta-actions">
+          <a class="btn btn-light btn-lg" href="signup.html">Create an account</a>
+          <a class="btn btn-outline-light btn-lg" href="signin.html">Sign in</a>
         </div>
       </div>
     </section>
+  </main>
 
-    <footer id="site-footer">
-      <div class="footer-inner">
-        <div class="footer-logo-wrap">
-          <img
-            src="scrapy_logo_main-removebg-preview.png"
-            alt="Scrapy Logo"
-            class="footer-logo"
-          />
-        </div>
-
-        <div class="footer-columns">
-          <div class="footer-col footer-company">
-            <h4>Scraper Inc.</h4>
-            <p>1234 Web Data Blvd, Suite 101</p>
-            <p>New York, NY 10001</p>
-            <p>Phone: (123) 456-7890</p>
-            <p>Fax: (123) 456-7891</p>
-            <p>Email: info@scraper.com</p>
-          </div>
-
-          <div class="footer-col footer-resources">
-            <h4>Resources</h4>
-            <ul>
-              <li><a href="#">Blog</a></li>
-              <li><a href="#">Support</a></li>
-              <li><a href="#">Case Studies</a></li>
-            </ul>
-          </div>
-
-          <div class="footer-col footer-company-links">
-            <h4>Company</h4>
-            <ul>
-              <li><a href="#">About Us</a></li>
-              <li><a href="#">Contact Us</a></li>
-            </ul>
-          </div>
-        </div>
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div class="footer-brand">
+        <img class="footer-logo" src="assets/logo-light.png" alt="Scrapy" width="567" height="209" loading="lazy">
+        <p>Job-lead scraping for staffing and recruiting agencies. Collect open roles, cut the duplicates and keep a short list of employers worth a call.</p>
       </div>
 
-      <div class="footer-divider"></div>
+      <nav class="footer-col" aria-label="Product">
+        <p class="footer-heading">Product</p>
+        <ul>
+          <li><a href="#how-it-works">How it works</a></li>
+          <li><a href="#benefits">Why Scrapy</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </nav>
 
-      <div class="footer-bottom">
-        <p>© 2025 Scraper Inc.</p>
-      </div>
-    </footer>
+      <nav class="footer-col" aria-label="Account">
+        <p class="footer-heading">Account</p>
+        <ul>
+          <li><a href="signin.html">Sign in</a></li>
+          <li><a href="signup.html">Create account</a></li>
+        </ul>
+      </nav>
+    </div>
 
-    <script src="script.js"></script>
-  </body>
+    <div class="wrap footer-bottom">
+      <p>&copy; <span data-year>2026</span> Scrapy.</p>
+      <p>Built by <a href="https://jesseodumenyah-portfolio.netlify.app/" target="_blank" rel="noopener">Jesse Odumenyah</a>.</p>
+    </div>
+  </footer>
+</body>
 </html>

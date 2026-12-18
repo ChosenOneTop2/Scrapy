@@ -1,39 +1,90 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Sign Up</title>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create an account — Scrapy</title>
+  <meta name="description" content="Create a Scrapy account, choose up to four job search terms and open your job-lead dashboard.">
+  <meta name="theme-color" content="#F2F5F8">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/public-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script src="api.js" defer></script>
+  <script src="signup.js" defer></script>
+</head>
+<body class="auth-page">
+  <a class="skip-link" href="#main">Skip to content</a>
 
-    <link rel="stylesheet" href="signup.css" />
-  </head>
-  <body>
-    <div class="container">
-      <h2>Create An Account</h2>
+  <header class="auth-header">
+    <div class="wrap auth-header-inner">
+      <a class="brand" href="index.html" aria-label="Scrapy home">
+        <img class="brand-logo" src="assets/logo.png" alt="Scrapy" width="567" height="209">
+      </a>
+      <a class="back-link" href="index.html"><span aria-hidden="true">&larr;</span> Back to home</a>
+    </div>
+  </header>
 
-      <form id="signupForm">
-        <input type="text" id="firstName" placeholder="First Name" required />
+  <main class="auth-main" id="main">
+    <div class="auth-card auth-card-wide">
+      <h1>Create your account</h1>
+      <p class="auth-sub">Choose the roles you want Scrapy to watch. It takes about a minute.</p>
 
-        <input type="text" id="lastName" placeholder="Last Name" required />
+      <div class="form-alert" id="formAlert" role="alert" hidden>
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="10" cy="10" r="7.5"/>
+          <path d="M10 6.5v4.2"/>
+          <path d="M10 13.6v.1"/>
+        </svg>
+        <span id="formAlertText"></span>
+      </div>
 
-        <input type="email" id="email" placeholder="Email" required />
+      <form id="signupForm" novalidate>
+        <div class="field-row">
+          <div class="field">
+            <label for="firstName">First name</label>
+            <input type="text" id="firstName" name="first_name" autocomplete="given-name" required aria-describedby="firstNameError">
+            <p class="field-error" id="firstNameError" hidden></p>
+          </div>
 
-        <input type="password" id="password" placeholder="Password" required />
-
-        <div class="input-group">
-          <label class="terms-label">Select up to 4 Job Search Terms</label>
-          <div id="searchTermsContainer" class="terms-container"></div>
+          <div class="field">
+            <label for="lastName">Last name</label>
+            <input type="text" id="lastName" name="last_name" autocomplete="family-name" required aria-describedby="lastNameError">
+            <p class="field-error" id="lastNameError" hidden></p>
+          </div>
         </div>
 
-        <button type="submit" class="signup">Sign Up</button>
+        <div class="field">
+          <label for="email">Email address</label>
+          <input type="email" id="email" name="email" autocomplete="email" inputmode="email" placeholder="you@agency.com" required aria-describedby="emailError">
+          <p class="field-error" id="emailError" hidden></p>
+        </div>
+
+        <div class="field">
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" autocomplete="new-password" required minlength="8" aria-describedby="passwordHint passwordError">
+          <p class="field-hint" id="passwordHint">At least 8 characters.</p>
+          <p class="field-error" id="passwordError" hidden></p>
+        </div>
+
+        <fieldset class="terms-field" aria-describedby="termsHint termsError">
+          <legend class="terms-legend">Job search terms</legend>
+          <div class="terms-head">
+            <p class="terms-hint" id="termsHint">Choose at least 3 and up to 4 roles or skills. Scrapy uses them to find matching leads.</p>
+            <span class="terms-count" id="termsCount" aria-live="polite">0 of 4 chosen</span>
+          </div>
+          <div class="terms-state" id="termsState" role="status">Loading search terms…</div>
+          <div class="term-chips" id="searchTermsContainer" hidden></div>
+          <p class="terms-note" id="termsNote" hidden></p>
+          <p class="field-error terms-error" id="termsError" hidden></p>
+        </fieldset>
+
+        <button class="btn btn-primary btn-lg btn-block" type="submit" id="signupSubmit">Create account</button>
       </form>
 
-      <div class="footer">
-        Already have an account?
-        <a href="signin.html" class="signin-link">sign in</a>
-      </div>
+      <p class="auth-switch">Already have an account? <a href="signin.html">Sign in</a></p>
     </div>
 
-    <script src="script.js"></script>
-  </body>
+    <p class="auth-foot">Built by <a href="https://jesseodumenyah-portfolio.netlify.app/" target="_blank" rel="noopener">Jesse Odumenyah</a>.</p>
+  </main>
+</body>
 </html>
